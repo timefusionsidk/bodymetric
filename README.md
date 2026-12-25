@@ -1,6 +1,11 @@
 # BodyMetric
 
-A fast, free, private BMI calculator. Built with React, TypeScript, Vite, and Tailwind CSS.
+A free, private BMI calculator you can play with. Built with React, TypeScript and Vite.
+
+The page shows what BMI really is. Your height is laid out as a square mat, your weight is spread across it as
+one piece per kilogram, and the pieces that land on one square metre are your BMI. Pull the corner of the mat to
+change height, pull the pin on the weight strip or tap the mat to change weight, or type the numbers.
+
 
 - Calculations run entirely in the browser — nothing is sent to a server.
 - No account, no subscription, no required personal information.
@@ -34,8 +39,8 @@ cp .env.example .env
 | `VITE_AD_PUBLISHER_ID` | Optional | Ad provider publisher ID. Leave blank to keep ads disabled. |
 | `VITE_AD_SLOT_ID` | Optional | Ad slot ID. Leave blank to keep ads disabled. |
 
-Both ad variables must be set for any ad to load; with either blank, `AdSlot` renders a clearly labelled
-development placeholder instead of a real ad, and the site remains fully usable.
+Both ad variables must be set for any ad to load. With either blank, visitors see no ad at all; `npm run dev`
+shows a labelled placeholder so the spot can be reviewed.
 
 ## Scripts
 
@@ -50,7 +55,7 @@ development placeholder instead of a real ad, and the site remains fully usable.
 
 ## Testing
 
-Automated tests live in `src/lib/bmi.test.ts` and cover:
+Automated tests live beside the code they cover (`bmi.test.ts`, `mat.test.ts`, `Calculator.test.tsx`). They cover:
 
 - BMI calculation correctness (metric and imperial agree after conversion).
 - Category boundaries being applied to the **unrounded** BMI value, not the displayed rounded value
@@ -60,6 +65,8 @@ Automated tests live in `src/lib/bmi.test.ts` and cover:
 - The mathematical healthy-weight interval at a given height.
 - Input validation: empty, zero, negative, non-numeric, and implausible values for age, height, and weight
   in both unit systems.
+- The mat: the square metre always holds exactly the BMI, and no weight goes missing.
+- The page: live results, unit switching, and no adult range for anyone under 20.
 
 Run them with:
 
@@ -88,8 +95,10 @@ Before deploying, also manually verify:
 ```
 src/
   lib/bmi.ts          Pure calculation, conversion, and validation logic (unit tested)
-  lib/bmi.test.ts      Automated tests
-  components/          Calculator, ResultCard, Nav, Footer, AdSlot, section components
+  lib/mat.ts           Where each kilogram sits on the mat (unit tested)
+  lib/look.ts          The t, and the four range colours
+  lib/sound.ts         Small sounds, made in the browser
+  components/          Calculator, Mat, WeightStrip, page sections, Nav, Footer, AdSlot
   pages/               Home, Privacy, Terms, NotFound
   App.tsx              Routing and layout shell
 scripts/generate-seo.mjs   Post-build script that writes robots.txt/sitemap.xml from VITE_SITE_URL

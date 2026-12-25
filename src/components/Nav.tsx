@@ -1,39 +1,33 @@
-import { Link, useLocation } from 'react-router-dom'
-import Logo from './Logo'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { T_PATH } from '../lib/look'
+import { setMuted, sound } from '../lib/sound'
 
 export default function Nav() {
-  const location = useLocation()
-  const isHome = location.pathname === '/'
-
-  const sectionLink = (hash: string, label: string) =>
-    isHome ? (
-      <a href={`#${hash}`} className="hover:text-ink transition-colors">
-        {label}
-      </a>
-    ) : (
-      <Link to={`/#${hash}`} className="hover:text-ink transition-colors">
-        {label}
-      </Link>
-    )
-
+  const [on, setOn] = useState(true)
+  function toggle() {
+    setMuted(on)
+    setOn(!on)
+    sound.tap()
+  }
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between">
-        <Link to="/" aria-label="BodyMetric home">
-          <Logo />
-        </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-6 text-sm text-ink-soft sm:flex">
-          {sectionLink('calculator', 'Calculator')}
-          {sectionLink('how-it-works', 'How it works')}
-          {sectionLink('faq', 'FAQ')}
-        </nav>
-        <a
-          href={isHome ? '#calculator' : '/#calculator'}
-          className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-deep"
-        >
-          Calculate BMI
-        </a>
-      </div>
+    <header>
+      <a className="brand" href="https://timefusionsidk.com">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="13" />
+          <path d={T_PATH} />
+        </svg>
+        timefusionsidk
+      </a>
+      <nav aria-label="Primary">
+        <Link to="/">Calculator</Link>
+        <Link to="/#how-it-works">How it works</Link>
+        <Link to="/#faq">Questions</Link>
+        <a href="https://timefusionsidk.com/tools">Free tools</a>
+        <button type="button" aria-pressed={on} onClick={toggle}>
+          {on ? 'Sound on' : 'Sound off'}
+        </button>
+      </nav>
     </header>
   )
 }

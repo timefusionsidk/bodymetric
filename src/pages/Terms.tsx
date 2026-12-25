@@ -6,12 +6,12 @@ export default function Terms() {
   }, [])
 
   return (
-    <div className="container-page py-14 sm:py-20">
-      <div className="max-w-prose">
-        <h1 className="text-3xl font-bold tracking-tight">Terms of Use</h1>
-        <p className="mt-2 text-sm text-ink-soft">Last updated: 2026</p>
+    <div className="page">
+      <div>
+        <h1>Terms of Use</h1>
+        <p>Last updated: 2026</p>
 
-        <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink-soft [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink [&_p]:mt-3">
+        <div className="prose">
           <section>
             <h2>Using BodyMetric</h2>
             <p>

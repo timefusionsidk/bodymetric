@@ -1,35 +1,40 @@
 import { Link } from 'react-router-dom'
-import Logo from './Logo'
+
+const tools = [
+  { id: 'audiolift', name: 'AudioLift', job: 'Audio from video', href: 'https://audiolift.timefusionsidk.com' },
+  { id: 'clipturn', name: 'ClipTurn', job: 'Quick video edits', href: 'https://clipturn.timefusionsidk.com' },
+  { id: 'clearcut', name: 'ClearCut', job: 'Background removal', href: 'https://clearcut.timefusionsidk.com' },
+  { id: 'tempo', name: 'Tempo', job: 'Timer and stopwatch', href: 'https://tempo.timefusionsidk.com' },
+  { id: 'vectormint', name: 'VectorMint', job: 'Image to SVG', href: 'https://vectormint-wheat.vercel.app' },
+]
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line py-10">
-      <div className="container-page flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <Logo />
-          <p className="mt-2 max-w-sm text-sm text-ink-soft">
-            A free, private BMI calculator. Calculations happen in your browser — nothing you enter is
-            uploaded or stored on a server.
-          </p>
-        </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
-          <Link to="/privacy" className="hover:text-ink transition-colors">
-            Privacy Policy
-          </Link>
-          <Link to="/terms" className="hover:text-ink transition-colors">
-            Terms of Use
-          </Link>
-          <Link to="/contact" className="hover:text-ink transition-colors">
-            Contact
-          </Link>
-          <a href="/#faq" className="hover:text-ink transition-colors">
-            FAQ
+    <>
+      <section className="company">
+        <h2>Small tasks. Sorted.</h2>
+        <p>
+          BodyMetric is made by Timefusionsidk. We build software for other people, make products of our own, and
+          work on electronics, robotics and research.
+        </p>
+        <a className="button" href="https://timefusionsidk.com">Visit Timefusionsidk</a>
+      </section>
+      <nav className="tools" aria-label="More free tools">
+        {tools.map((t) => (
+          <a key={t.id} data-tool={t.id} href={t.href}>
+            <strong>{t.name}</strong>
+            <span>{t.job}</span>
           </a>
+        ))}
+      </nav>
+      <footer>
+        <p>General information only, not medical advice. Your height, weight and age never leave this browser.</p>
+        <nav aria-label="Footer">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
-      </div>
-      <div className="container-page mt-8 text-xs text-ink-soft/70">
-        BodyMetric provides general information only and is not medical advice.
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }
