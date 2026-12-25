@@ -1,28 +1,25 @@
-import { useEffect } from 'react'
-import Hero from '../components/Hero'
+import { useEffect, useState } from 'react'
 import Calculator from '../components/Calculator'
 import HowItWorks from '../components/HowItWorks'
-import UnderstandingResult from '../components/UnderstandingResult'
+import Ranges from '../components/Ranges'
 import Limitations from '../components/Limitations'
 import FAQ from '../components/FAQ'
 import AdSlot from '../components/AdSlot'
+import { EXAMPLE, type Measure } from '../lib/measure'
 
 export default function Home() {
+  const [measure, setMeasure] = useState<Measure>(EXAMPLE)
+
   useEffect(() => {
     document.title = 'BMI Calculator – Calculate and Understand Your Result | BodyMetric'
   }, [])
 
   return (
     <>
-      <Hero />
-      <section id="calculator" className="container-page pb-14 sm:pb-20">
-        <Calculator />
-      </section>
-      <HowItWorks />
-      <div className="container-page">
-        <AdSlot label="Between How it works and Understanding your result" className="my-2" />
-      </div>
-      <UnderstandingResult />
+      <Calculator onMeasure={setMeasure} />
+      <HowItWorks {...measure} />
+      <AdSlot label="Between How it works and the four ranges" />
+      <Ranges />
       <Limitations />
       <FAQ />
     </>

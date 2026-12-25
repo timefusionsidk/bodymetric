@@ -39,8 +39,8 @@ function loadAdScript(publisherId: string): Promise<void> {
 
 /**
  * Renders a real ad unit only when publisher/slot IDs are configured via
- * environment variables. Otherwise renders a clearly labelled placeholder so
- * layout and behavior can be reviewed without any ad provider configured.
+ * environment variables. Otherwise visitors see nothing, and `npm run dev`
+ * shows a clearly labelled placeholder so the layout can be reviewed.
  * Never receives height, weight, age, or BMI results as targeting data.
  */
 export default function AdSlot({ label, className }: AdSlotProps) {
@@ -67,7 +67,7 @@ export default function AdSlot({ label, className }: AdSlotProps) {
         aria-label="Advertisement"
       >
         <ins
-          className="adsbygoogle block"
+          className="adsbygoogle"
           style={{ display: 'block' }}
           data-ad-client={PUBLISHER_ID}
           data-ad-slot={SLOT_ID}
@@ -78,16 +78,18 @@ export default function AdSlot({ label, className }: AdSlotProps) {
     )
   }
 
+  if (!import.meta.env.DEV) return null
+
   return (
     <div
-      className={`rounded-xl border border-dashed border-line bg-white/60 px-4 py-6 text-center ${className ?? ''}`}
+      className={`ad-placeholder ${className ?? ''}`}
       role="complementary"
       aria-labelledby={headingId}
     >
-      <p id={headingId} className="text-xs font-medium uppercase tracking-wide text-ink-soft/70">
+      <p id={headingId}>
         Advertisement placeholder
       </p>
-      <p className="mt-1 text-xs text-ink-soft/70">
+      <p>
         {label} — shown because no ad provider is configured. BodyMetric works fully without ads.
       </p>
     </div>
